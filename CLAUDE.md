@@ -86,6 +86,8 @@ Read `time_us` straight off the raw JSON as an int. libphpsky's `CommitEvent::ti
 - Config paths resolve against the working directory: the project root for the console, `public/` for the
   web server. `app/Config/db.config.php` resolves the SQLite path explicitly, or there would be two databases.
 - `composer.json` must be in the runtime image. Tempest reads it at boot to find discovery locations.
+- Tempest pins `nette/php-generator` to exactly 4.2.3, which has a security advisory. `composer.json` installs 4.2.5
+  under that number with an inline alias (`4.2.5 as 4.2.3`). Drop the requirement once a Tempest release allows 4.2.5.
 - Outside `ENVIRONMENT=production`, any non-2xx response is replaced by the HTML debug page. Test error
   responses with `ENVIRONMENT=production`.
 - Production needs the discovery cache that the Dockerfile builds; without one Tempest reflects over every
